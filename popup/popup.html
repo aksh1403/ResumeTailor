@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ResumeTailor Popup</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">RT</div>
+      <h2>ResumeTailor</h2>
+    </div>
+    <button id="open-options-btn" class="icon-btn" title="Open Master Profile Options">⚙️</button>
+  </header>
+
+  <!-- Job Posting Card -->
+  <div class="section-card">
+    <div class="section-title">
+      <span>Target Job Posting</span>
+      <button id="extract-active-btn" class="icon-btn" title="Re-extract from Active Tab">🔄 Re-scan Page</button>
+    </div>
+    <div class="jd-header">
+      <div id="jd-title" class="jd-role">Scanning job posting...</div>
+      <div id="jd-company" class="jd-company">Target Company</div>
+    </div>
+    <textarea id="jd-text-area" placeholder="Job description raw text will appear here..."></textarea>
+  </div>
+
+  <!-- Pipeline Options -->
+  <div class="section-card">
+    <div class="section-title">Tailoring Configuration</div>
+    <div class="controls-row">
+      <label for="max-experiences">Top Experiences to include:</label>
+      <input type="number" id="max-experiences" min="1" max="5" value="2">
+    </div>
+    <div class="controls-row" style="margin-top: 6px;">
+      <label for="max-projects">Top Projects to include:</label>
+      <input type="number" id="max-projects" min="1" max="5" value="2">
+    </div>
+    <div class="controls-row" style="margin-top: 6px;">
+      <label for="max-bullets">Max Bullets per Experience:</label>
+      <input type="number" id="max-bullets" min="1" max="5" value="3">
+    </div>
+    <div class="controls-row" style="margin-top: 8px;">
+      <label class="checkbox-label">
+        <input type="checkbox" id="enable-llm-rewrite" checked>
+        <span>Refine Tone via AI Provider</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Action Button -->
+  <button id="generate-btn" class="btn-generate">
+    <span>⚡ Generate & Download Tailored Resume</span>
+  </button>
+  <div id="status-message" class="status-box">Ready to tailor resume</div>
+
+  <!-- Live Selection Preview & Scoring Explanation -->
+  <div class="section-card" style="margin-top: 12px;">
+    <div class="section-title">
+      <span>Selected Bullets & Match Score</span>
+      <span id="summary-stats-badge" style="font-weight: normal; text-transform: none;"></span>
+    </div>
+    <div id="bullet-preview-container" class="preview-list">
+      <div style="color: var(--text-muted); font-size: 11px; text-align: center; padding: 12px;">
+        Click "Generate" to score and view selected bullets.
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

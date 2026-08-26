@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ResumeTailor - Options & Profile Manager</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="logo-icon">RT</div>
+        <div>
+          <h1>ResumeTailor Master Profile</h1>
+          <div class="subtitle">Maintain your complete experience history and Anthropic API settings</div>
+        </div>
+      </div>
+      <div>
+        <button id="save-all-btn" class="btn">Save All Changes</button>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-api">API Key & Settings</button>
+      <button class="tab-btn" data-tab="tab-contact">Contact & Skills</button>
+      <button class="tab-btn" data-tab="tab-experience">Work Experience</button>
+      <button class="tab-btn" data-tab="tab-projects">Projects</button>
+      <button class="tab-btn" data-tab="tab-education">Education</button>
+      <button class="tab-btn" data-tab="tab-backup">Backup / Import</button>
+    </div>
+
+    <!-- API Key Tab -->
+    <div id="tab-api" class="tab-content active">
+      <div class="card">
+        <div class="card-title">LLM Provider & API Credentials</div>
+        <p class="subtitle" style="margin-bottom: 16px;">
+          Choose your preferred AI provider. ResumeTailor supports Anthropic (Claude), OpenAI (ChatGPT), Google Gemini, Groq, DeepSeek, or any local/custom OpenAI-compatible endpoint (like Ollama). Your API keys are stored locally in <code>chrome.storage.local</code>.
+        </p>
+        
+        <div class="form-group">
+          <label for="provider-select">LLM Provider</label>
+          <select id="provider-select">
+            <option value="anthropic">Anthropic (Claude 3.5 Sonnet / Haiku)</option>
+            <option value="openai">OpenAI (GPT-4o / GPT-4o-mini)</option>
+            <option value="gemini">Google Gemini (Gemini 1.5 Flash / Pro)</option>
+            <option value="groq">Groq (Llama 3.3 70B - Ultra Fast)</option>
+            <option value="deepseek">DeepSeek (DeepSeek V3 / R1)</option>
+            <option value="custom">Custom OpenAI-Compatible / Local Ollama</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="api-key-input">API Key</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="password" id="api-key-input" placeholder="Enter API Key for selected provider..." />
+            <button id="toggle-key-btn" class="btn btn-secondary btn-sm">Show</button>
+          </div>
+        </div>
+
+        <div class="form-group" id="custom-endpoint-group" style="display: none;">
+          <label for="custom-endpoint-input">Custom API Endpoint URL</label>
+          <input type="text" id="custom-endpoint-input" placeholder="http://localhost:11434/v1/chat/completions" />
+        </div>
+
+        <div class="form-group">
+          <label for="model-name-input">Model Name (optional override)</label>
+          <input type="text" id="model-name-input" placeholder="e.g. claude-3-5-sonnet-20241022, gpt-4o-mini, gemini-1.5-flash..." />
+        </div>
+
+        <div style="margin-top: 16px;">
+          <button id="save-api-key-btn" class="btn">Save Provider Settings</button>
+        </div>
+        <div id="api-key-status" class="status-msg"></div>
+      </div>
+    </div>
+
+    <!-- Contact & Skills Tab -->
+    <div id="tab-contact" class="tab-content">
+      <div class="card">
+        <div class="card-title">Contact Information</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="contact-name" placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="text" id="contact-email" placeholder="john@example.com">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" id="contact-phone" placeholder="(555) 000-0000">
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" id="contact-location" placeholder="City, State">
+          </div>
+          <div class="form-group">
+            <label>LinkedIn Handle / URL</label>
+            <input type="text" id="contact-linkedin" placeholder="linkedin.com/in/username">
+          </div>
+          <div class="form-group">
+            <label>GitHub Handle / URL</label>
+            <input type="text" id="contact-github" placeholder="github.com/username">
+          </div>
+          <div class="form-group full-width">
+            <label>Portfolio / Personal Website</label>
+            <input type="text" id="contact-portfolio" placeholder="johnsmith.dev">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Master Skill Set</div>
+        <p class="subtitle" style="margin-bottom: 16px;">Comma-separated lists of master skills categorized by group.</p>
+        <div class="form-group">
+          <label>Programming Languages</label>
+          <input type="text" id="skills-languages" placeholder="TypeScript, JavaScript, Python, Go, C++, SQL">
+        </div>
+        <div class="form-group">
+          <label>Frameworks & Libraries</label>
+          <input type="text" id="skills-frameworks" placeholder="React, Next.js, Node.js, Express, FastAPI, TailwindCSS">
+        </div>
+        <div class="form-group">
+          <label>Tools, Platforms & Infrastructure</label>
+          <input type="text" id="skills-tools" placeholder="Git, Docker, Kubernetes, AWS, PostgreSQL, Redis">
+        </div>
+      </div>
+    </div>
+
+    <!-- Work Experience Tab -->
+    <div id="tab-experience" class="tab-content">
+      <div class="card">
+        <div class="card-title">
+          <span>Work Experience History</span>
+          <button id="add-exp-btn" class="btn btn-sm">+ Add Experience</button>
+        </div>
+        <div id="experience-list-container"></div>
+      </div>
+    </div>
+
+    <!-- Projects Tab -->
+    <div id="tab-projects" class="tab-content">
+      <div class="card">
+        <div class="card-title">
+          <span>Projects Portfolio</span>
+          <button id="add-proj-btn" class="btn btn-sm">+ Add Project</button>
+        </div>
+        <div id="projects-list-container"></div>
+      </div>
+    </div>
+
+    <!-- Education Tab -->
+    <div id="tab-education" class="tab-content">
+      <div class="card">
+        <div class="card-title">
+          <span>Education History</span>
+          <button id="add-edu-btn" class="btn btn-sm">+ Add Education</button>
+        </div>
+        <div id="education-list-container"></div>
+      </div>
+    </div>
+
+    <!-- Backup / Import Tab -->
+    <div id="tab-backup" class="tab-content">
+      <div class="card">
+        <div class="card-title">Profile Data Management</div>
+        <p class="subtitle" style="margin-bottom: 16px;">Export your complete master profile JSON or import a previously saved JSON file.</p>
+        <div style="display: flex; gap: 12px; margin-bottom: 24px;">
+          <button id="export-json-btn" class="btn btn-secondary">📥 Export Profile JSON</button>
+          <button id="import-json-trigger-btn" class="btn btn-secondary">📤 Import Profile JSON</button>
+          <input type="file" id="import-file-input" accept=".json" style="display: none;">
+          <button id="reset-seed-btn" class="btn btn-danger">🔄 Reset to Sample Data</button>
+        </div>
+
+        <div class="form-group">
+          <label>Raw Profile JSON Editor</label>
+          <textarea id="raw-json-textarea" style="min-height: 250px; font-family: monospace; font-size: 12px;"></textarea>
+        </div>
+        <button id="save-raw-json-btn" class="btn btn-secondary btn-sm">Validate & Apply RAW JSON</button>
+        <div id="backup-status" class="status-msg"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
