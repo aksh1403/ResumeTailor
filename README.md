@@ -23,7 +23,7 @@
 
 1. Clone or download this repository:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/ResumeTailor.git
+   git clone https://github.com/aksh1403/ResumeTailor.git
    ```
 2. Open Google Chrome and navigate to `chrome://extensions`.
 3. Enable **Developer mode** in the top-right corner.
@@ -42,4 +42,4 @@ node tests/testSelectionEngine.js
 
 ## 📄 License
 
-MIT License. Built by Akshat Juneja.
+MIT License. Built by [aksh1403](https://github.com/aksh1403).
